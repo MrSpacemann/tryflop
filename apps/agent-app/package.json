@@ -1,0 +1,43 @@
+{
+  "name": "flop-agent-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Spend your testnet FLOP on real AI in one tap, paid from your own wallet, without giving anyone your keys.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "node server.mjs",
+    "e2e": "node e2e/drive.mjs",
+    "verify": "npm run build && npm run typecheck && npm test",
+    "cf:dev": "npm run build && wrangler d1 migrations apply DB --local && wrangler pages dev",
+    "cf:test": "node --test 'test/cf/*.test.js'"
+  },
+  "dependencies": {
+    "@flop-labs/sdk": "0.14.0",
+    "@polkadot/api": "^17.0.2",
+    "@polkadot/keyring": "^14.0.3",
+    "@polkadot/util": "^14.0.3",
+    "@polkadot/util-crypto": "^14.0.3",
+    "buffer": "6.0.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261116.1",
+    "@types/node": "^20.19.43",
+    "esbuild": "^0.28.2",
+    "fake-indexeddb": "6.2.8",
+    "playwright-core": "^1.65.0",
+    "typescript": "^7.0.2",
+    "wrangler": "4.163.0"
+  },
+  "overrides": {
+    "@solana/rpc-transport-http": {
+      "undici-types": "8.12.4"
+    }
+  }
+}

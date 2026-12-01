@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- Source for public/og-image.png (1200×630 link-preview card). Regenerate with:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-sandbox \
+       --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 \
+       --screenshot=<repo>/apps/agent-app/public/og-image.png \
+       "file://<repo>/apps/agent-app/brand/og-image.html"
+     The mark is public/favicon.svg itself, so the card can never drift from the tab icon.
+     No host anywhere in the image: it is linked as an absolute URL from the pages' og:image
+     (tryflop.com since 24 Nov), so a baked-in host would go stale at the next swap. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --ground: #0a1128; --ice: #f5f7fa; --accent: #00b4d8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 1200px; height: 630px; background: var(--ground); color: var(--ice);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 84px; gap: 38px; }
+  .row { display: flex; align-items: center; gap: 34px; }
+  .row img { width: 148px; height: 148px; display: block; }
+  h1 { margin: 0; font-size: 86px; line-height: 1; font-weight: 700; letter-spacing: -0.028em; }
+  .tag { margin: 0; font-size: 38px; line-height: 1.25; max-width: 900px; color: rgba(245, 247, 250, 0.82); }
+  .sub { margin: 0; font-size: 25px; line-height: 1.4; max-width: 860px; color: rgba(245, 247, 250, 0.52); }
+  .chip {
+    position: absolute; left: 84px; bottom: 66px;
+    font-size: 15px; font-weight: 600; letter-spacing: 0.16em;
+    color: var(--accent); border: 1.5px solid var(--accent); border-radius: 999px; padding: 7px 16px 6px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="row">
+    <img src="../public/favicon.svg" alt="">
+    <h1>Try Flop</h1>
+  </div>
+  <p class="tag">Spend testnet FLOP on real AI in one tap.</p>
+  <p class="sub">Your own wallet pays the miner on Flop&rsquo;s chain. Your keys stay in this browser.</p>
+  <div class="chip">TESTNET</div>
+</main>
+</body>
+</html>

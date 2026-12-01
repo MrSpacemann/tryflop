@@ -1,0 +1,7 @@
+{
+  "about": "A real refusal from Flop's devnet faucet, saved byte for byte. A throwaway devnet wallet (made at run time, never saved) asked POST https://faucet.devnet.flop.network/fund three times with {address, client: 'flop-sdk-ts/0.12.1'}: at 20:20:31Z (200, 25 FLOP, tx 0x05c25842…65fe7f), at 20:20:37Z (200, the SAME tx hash again), and at 20:22:16Z, which is this answer. Headers kept: the ones the app or the SDK reads.",
+  "capturedAt": "2026-11-26T20:22:16Z",
+  "status": 429,
+  "headers": { "retry-after": "86296", "x-flop-refusal-reason": "address_cooldown", "access-control-expose-headers": "Retry-After", "content-type": "application/json; charset=utf-8" },
+  "body": "{\"success\":false,\"error\":\"Address funded recently; retry in 1439 min\",\"reason\":\"address_cooldown\",\"action\":\"retry_later\",\"retryAfterSeconds\":86296}"
+}

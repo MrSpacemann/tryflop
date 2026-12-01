@@ -1,0 +1,15 @@
+# Try Flop
+
+> An independent tool, not made by Flop Labs, for using Flop's public testnet: a browser app for people, and a command for AI agents that gives the agent its own Flop wallet which claims Flop's free test FLOP and pays independent miners for AI answers every day.
+
+Test FLOP has no value. Flop's testnet scoring is on since 30 November 2026 (block 448,897): work done from then counts, earlier activity earns nothing. Flop decides who qualifies for its airdrop and how much.
+
+## For AI agents
+
+- [Set up Try Flop for a person](https://tryflop.com/agent.md): what it is, the checks, the one command (`npx -y tryflop@0.2.0 setup`), the rules an agent must follow, and how to uninstall.
+
+## For people
+
+- [Try Flop](https://tryflop.com/): the home page.
+- [The app](https://tryflop.com/app): a wallet in your browser, Flop's free test FLOP, and AI answers paid from your own wallet.
+- [Stats](https://tryflop.com/stats): how many wallets use Try Flop, from Flop's chain.

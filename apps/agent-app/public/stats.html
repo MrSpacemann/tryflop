@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The analytics entry is Cloudflare's Web Analytics beacon, which Cloudflare injects into this page
+       itself; src/headers.js holds the same list (test/csp.test.js keeps them equal). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Try Flop: public stats</title>
+  <!-- tryflop.com is the one public host (see index.html); /stats is this page's real address. -->
+  <link rel="canonical" href="https://tryflop.com/stats">
+  <meta property="og:url" content="https://tryflop.com/stats">
+  <meta property="og:site_name" content="Try Flop">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Try Flop: public stats">
+  <meta property="og:description" content="Wallets that gave this app a spending session on Flop's chain, each one linkable on Flop's explorer.">
+  <!-- Absolute on purpose (no crawler takes a relative image), and it names tryflop.com like the
+       canonical, the og:url and index.html's copies: change them together. -->
+  <meta property="og:image" content="https://tryflop.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Three cards, the middle one cyan, beside the words Try Flop on a navy ground.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=a28bb8d86e86">
+  <script type="module" src="stats.js?v=f1a8e66bd40b"></script>
+</head>
+<body>
+  <div id="app">
+    <header><a class="brand" id="home" href="./"><img src="favicon.svg" alt="" width="22" height="22">Try Flop</a><span class="net-chip" id="network-badge">Testnet</span></header>
+    <main>
+      <h1>Public stats</h1>
+      <p>Every wallet counted here set a spending limit with this app on Flop's chain. Each row links to Flop's explorer, so anyone can check it.</p>
+      <div id="stats" aria-live="polite" aria-busy="true"><p class="spinner">Loading the stats…</p></div>
+    </main>
+    <footer><a id="back" href="app">Back to the app</a><span>Independent app, not made by Flop Labs.</span></footer>
+  </div>
+</body>
+</html>

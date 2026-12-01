@@ -1,0 +1,57 @@
+{
+  "name": "tryflop",
+  "version": "0.2.0",
+  "description": "Try Flop for AI agents: your agent's own Flop wallet claims Flop's free test FLOP and pays real miners for AI answers, every day. An independent tool, not made by Flop Labs.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://tryflop.com",
+  "keywords": [
+    "flop",
+    "ai-agent",
+    "mcp",
+    "claude-code",
+    "testnet"
+  ],
+  "bin": {
+    "tryflop": "bin/tryflop.mjs",
+    "flop-mcp": "bin/flop-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "e2e/sandbox-smoke.mjs",
+    "README.md",
+    "npm-shrinkwrap.json"
+  ],
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "verify": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@flop-labs/sdk": "0.14.0",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@polkadot/api": "17.0.2",
+    "@polkadot/keyring": "14.0.3",
+    "@polkadot/util": "14.0.3",
+    "@polkadot/util-crypto": "14.0.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/node": "22.20.5",
+    "typescript": "7.0.2"
+  },
+  "overrides": {
+    "@solana/rpc-transport-http": {
+      "undici-types": "8.12.4"
+    },
+    "@modelcontextprotocol/client": {
+      "jose": "6.2.17",
+      "pkce-challenge": "5.0.1"
+    }
+  }
+}

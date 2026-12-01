@@ -1,0 +1,18 @@
+# Never commit keys, seeds, wallets or backups, in any folder.
+.env
+.env.*
+*.key
+*.pem
+*keystore*
+*keypair*
+*mnemonic*
+*seed*
+wallet*.json
+*.backup.json
+keys/
+secrets/
+
+# Installed packages and local clutter (each app's own .gitignore lists its build output and test output).
+node_modules/
+.DS_Store
+*.log

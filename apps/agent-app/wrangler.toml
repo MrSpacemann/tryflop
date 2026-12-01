@@ -1,0 +1,15 @@
+# Cloudflare Pages project for the agent app. Read by `npm run cf:dev` (local) and by Cloudflare's
+# build once the GitHub repo is connected: a merge to main deploys. Static files
+# come from public/ (headers: public/_headers), /api/*, /relay/* and /status.json from functions/, the stats list
+# from D1. Hosting is Cloudflare only.
+name = "flop-agent-app"
+pages_build_output_dir = "public"
+# The newest date the pinned workerd (wrangler 4.163.0) knows.
+compatibility_date = "2026-11-16"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "flop-agent-app"
+# Created 24 Nov 2026 (wrangler d1 create, region WEUR). Local runs use their own local copy.
+database_id = "06f1931b-4dc5-449a-912c-224ad404f9f3"
+migrations_dir = "migrations"

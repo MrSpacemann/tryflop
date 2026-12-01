@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The home page's own policy, narrower than the app's: it runs no wallet and no SDK, and reaches out
+       only for the default network's latest block (its HTTPS RPC) and for Cloudflare's analytics beacon,
+       which Cloudflare injects into every page it serves. test/csp.test.js pins this tag. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; connect-src 'self' https://testnet.flop.network https://cloudflareinsights.com; img-src 'self' data:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <!-- Before anything paints: an old link to the app (/?network=…) goes on to /app. -->
+  <script src="home-boot.js?v=d462ae5b6049"></script>
+  <!-- The title, description and link card follow where Flop's testnet scoring stands (src/scoring.js);
+       test/scoring-words.test.js keeps them equal to it. -->
+  <title>Try Flop: free AI on Flop's testnet. Qualify for mainnet FLOP.</title>
+  <meta name="description" content="Make a wallet, get free test FLOP and ask real AI, every answer paid from your own wallet. Flop decides who qualifies. Independent app, not made by Flop Labs.">
+  <!-- tryflop.com is the one public host, and thirteen strings in five public files carry it: in this
+       file, app.html and stats.html, the canonical link, og:url and og:image (absolute on purpose: no
+       crawler accepts a relative image URL); in robots.txt, the Sitemap line; in sitemap.xml, its three
+       <loc>s. Change them together or the site tells crawlers two different homes. -->
+  <link rel="canonical" href="https://tryflop.com/">
+  <meta property="og:url" content="https://tryflop.com/">
+  <meta property="og:site_name" content="Try Flop">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Try Flop: free AI on Flop's testnet. Qualify for mainnet FLOP.">
+  <meta property="og:description" content="Make a wallet, get free test FLOP and ask real AI, every answer paid from your own wallet. Flop decides who qualifies. Independent app, not made by Flop Labs.">
+  <meta property="og:image" content="https://tryflop.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Three cards, the middle one cyan, beside the words Try Flop on a navy ground.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a1128">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="home.css?v=402bf12732cb">
+  <script type="module" src="home.js?v=72abc018bcfd"></script>
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Site">
+      <a class="brand" id="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28"><span>Try Flop</span></a>
+      <ul class="nav-links">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="to-agents" href="#agents">For agents</a></li>
+      </ul>
+      <a class="button outline compact" id="open-app" href="app#start" data-app-link>Open app</a>
+    </nav>
+  </header>
+
+  <!-- data-copy="launch": this page's words are true only with testnet as the default network (on devnet
+       nothing earns), so build.mjs refuses to publish it with any other default (src/scoring.js). The words
+       follow the launch copy deck: Flop's own rule, linked, never a promise that an answer counts. -->
+  <main id="main" data-copy="launch">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <!-- The network's name, and its latest block once it has been read from the chain. -->
+        <p class="pill" id="status-pill"><span class="pill-dot" aria-hidden="true"></span><span id="pill-text">Testnet</span></p>
+        <h1 class="display" id="hero-title" data-scoring="not-started announced on"><span class="line">Use free AI.</span> <span class="line">Qualify for <span class="underline">mainnet FLOP.</span></span></h1>
+        <p class="subline">Free test FLOP, real AI answers, every one paid from your own wallet.</p>
+        <div class="actions">
+          <a class="button primary" id="give-to-agent" href="#agent-link">Give it to your agent ↓</a>
+          <a class="text-link" id="start" href="app#start" data-app-link>or use it in your browser</a>
+          <a class="button outline" id="back-to-wallet" href="app" hidden>Back to your wallet</a>
+        </div>
+      </div>
+      <div class="globe" id="globe" aria-hidden="true">
+        <canvas id="globe-base"></canvas>
+        <canvas id="globe-motion"></canvas>
+      </div>
+    </section>
+
+    <!-- The agent route, right under the hero: one link to give an AI agent, and what it does. The words are
+         agent.md's own (own wallet, its own free test FLOP, pays Flop's AI), never that FLOP reaches the
+         reader's wallet. The button copies the address the page shows (src/home/page.js: button[data-copy]). -->
+    <section class="section agent-section" id="agent-link" aria-labelledby="agent-title">
+      <div class="inner">
+        <h2 id="agent-title" data-reveal>Give your agent this link</h2>
+        <div class="copy-box" data-reveal>
+          <code id="agent-url" class="copy-box-url">tryflop.com/agent.md</code>
+          <button type="button" class="button outline" id="copy-agent" data-copy="agent-url">Copy link</button>
+        </div>
+        <p class="agent-line" data-reveal>It makes its own wallet, gets free test tokens and uses Flop's AI for you.</p>
+      </div>
+    </section>
+
+    <section class="section" id="agents" aria-labelledby="doors-title">
+      <div class="inner">
+        <h2 id="doors-title" data-reveal>Two ways in</h2>
+        <div class="switch" role="group" aria-label="Choose a way in" hidden>
+          <button type="button" id="door-agent" aria-pressed="true" aria-controls="panel-agent">Agent</button>
+          <button type="button" id="door-human" aria-pressed="false" aria-controls="panel-human">Human</button>
+        </div>
+        <div class="doors">
+          <div class="door" id="panel-agent" data-door="agent" data-reveal>
+            <div class="door-main">
+              <h3>Let your agent do it</h3>
+              <p>Paste the link into Claude Code or any AI agent. It sets everything up and uses Flop's AI from its own wallet.</p>
+              <a class="button outline" id="open-app-agents" href="agent.md">Open agent.md</a>
+            </div>
+            <aside class="card" aria-labelledby="agent-facts-title">
+              <h4 id="agent-facts-title">What your agent gets</h4>
+              <ul class="checks">
+                <li>Its own wallet on Flop's testnet.</li>
+                <li>Free test FLOP, asked for once a day; when Flop's faucet is empty it says so and tries again.</li>
+                <li>It uses Flop's AI for you, paid from its own wallet.</li>
+                <li>Nothing of yours: no keys, no FLOP, no access to this wallet.</li>
+              </ul>
+            </aside>
+          </div>
+          <div class="door" id="panel-human" data-door="human" data-reveal>
+            <div class="door-main">
+              <h3>Do it yourself, in your browser</h3>
+              <ol class="steps">
+                <li>Make a wallet in this browser.</li>
+                <li>Get free test FLOP from Flop's faucet.</li>
+                <li>Set a spending limit, then ask.</li>
+              </ol>
+              <a class="button outline" id="start-human" href="app#start" data-app-link>Start in your browser</a>
+            </div>
+            <aside class="card" aria-labelledby="human-facts-title">
+              <h4 id="human-facts-title">What to know</h4>
+              <ul class="checks">
+                <li>Takes a few minutes the first time.</li>
+                <li>Your keys never leave this browser.</li>
+                <li>The app walks you through the faucet.</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+        <p class="sr-only" id="copy-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section" id="safe" aria-labelledby="safe-title">
+      <div class="inner">
+        <h2 id="safe-title" data-reveal>Why it's safe</h2>
+        <ul class="checks safe" data-reveal>
+          <li>No deposit, nothing to buy: test FLOP is free and has no value.</li>
+          <li>Whoever pays, you or your agent, pays from its own wallet, inside limits Flop's chain enforces.</li>
+          <li>Try Flop never holds your FLOP, and the site's server never sees a key.</li>
+          <li>Only miners that answered a real paid question are listed, and Try Flop checks one is ready before paying.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="inner">
+        <h2 id="how-title" data-reveal>How it works</h2>
+        <ol class="story">
+          <li class="story-step" data-reveal>
+            <p class="step-num" aria-hidden="true">01</p>
+            <div class="story-frame" aria-hidden="true"><canvas class="story-canvas" data-story="request"></canvas></div>
+            <h3>Request</h3>
+            <p>Your question goes out to a GPU miner on Flop's network.</p>
+          </li>
+          <li class="story-step" data-reveal>
+            <p class="step-num" aria-hidden="true">02</p>
+            <div class="story-frame" aria-hidden="true"><canvas class="story-canvas" data-story="compute"></canvas></div>
+            <h3>Compute</h3>
+            <p>The miner runs the AI model on its GPU.</p>
+          </li>
+          <li class="story-step" data-reveal>
+            <p class="step-num" aria-hidden="true">03</p>
+            <div class="story-frame" aria-hidden="true"><canvas class="story-canvas" data-story="deliver"></canvas></div>
+            <h3>Deliver</h3>
+            <p>The answer comes back, and your own wallet pays the miner on Flop's chain.</p>
+          </li>
+        </ol>
+        <p class="note" data-reveal data-scoring="announced on">Try Flop runs on Flop's testnet. Test FLOP has no value; what Flop counts is the AI compute you buy with it, and scoring is on since 30 November 2026.</p>
+      </div>
+    </section>
+
+    <!-- Hidden until the numbers are worth showing (50 wallets, src/home/page.js): a launch-day "0 wallets"
+         reads as "nobody uses this". The stats page itself stays live either way. -->
+    <section class="section" id="stats" aria-labelledby="stats-title" hidden>
+      <div class="inner">
+        <h2 id="stats-title" data-reveal>Public numbers</h2>
+        <p class="lead" data-reveal>Every wallet counted here set a spending limit with Try Flop on Flop's chain, and each one can be checked on Flop's explorer.</p>
+        <dl class="numbers" id="numbers" hidden></dl>
+        <p class="when" id="numbers-when" hidden></p>
+        <p class="center" data-reveal><a class="button outline" id="see-stats" href="stats">See every wallet</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="inner">
+        <h2 id="faq-title" data-reveal>Questions</h2>
+        <!-- Native <details>: it opens and closes without JavaScript, keeps keyboard and screen-reader
+             behaviour for free, and reads in full with the script off. Closed by default: the answers are
+             here for whoever wants them, not in the way of whoever doesn't. -->
+        <div class="faq" data-reveal>
+          <details>
+            <summary>What is Flop?</summary>
+            <p>A marketplace for AI: people with GPUs run AI models and are paid in FLOP, and anyone can buy answers from them. Flop Labs builds it. Its testnet opened on 24 November 2026. The FLOP token and mainnet come later: Flop has no confirmed date.</p>
+          </details>
+          <details>
+            <summary>Does using Try Flop count toward the airdrop?</summary>
+            <p data-scoring="announced on">Flop counts AI compute bought in settled sessions, and Try Flop buys exactly that on Flop's chain from your own wallet: the miner settles each payment, and if it never does, the app gets your FLOP back. FLOP from the faucet counts only once it is spent on AI; holding it earns nothing. Flop's 30 November post names agents earning a voucher for the compute they pay for and miners for inference served. Flop decides who qualifies and how much, and hasn't said yet how it counts spending through a limit like Try Flop's.</p>
+          </details>
+          <details>
+            <summary>Is this the real FLOP token?</summary>
+            <p>No. Test FLOP is a test token with no value, and Flop may reset testnet balances. There is no FLOP token yet: ignore anyone selling one. Flop lists its real links at <a href="https://flop.finance/official/" rel="noopener noreferrer">flop.finance/official</a>.</p>
+          </details>
+          <details>
+            <summary>Do I need money?</summary>
+            <p>No. Flop's faucet gives test FLOP for free, and Try Flop charges nothing. There is no deposit and nothing to buy.</p>
+          </details>
+          <details>
+            <summary>How much will I get?</summary>
+            <p>Nobody knows yet, us included. Flop's draft rules share the AI users' part of the airdrop in proportion to the compute each account bought in settled sessions, above a minimum level of activity. That part arrives locked: it can be spent only on AI, and every 3 FLOP you spend that way unlocks 1 FLOP you can use freely. What that means for you depends on rules Flop hasn't finished, how many people take part, and what FLOP is worth. Flop decides who qualifies and how much.</p>
+          </details>
+          <details>
+            <summary>Can I use several wallets?</summary>
+            <p>It won't get you more, and it can cost you everything. Flop says wallets under common control are scored as one participant, and an account flagged for faked activity gets nothing. Use one wallet, for real questions. If your agent also has one through the link above, yours and your agent's count as one participant.</p>
+          </details>
+          <details>
+            <summary>When does scoring start?</summary>
+            <p data-scoring="announced on">It started on 30 November 2026. Flop's voucher campaign switched on at block 448,897 (14:51 SGT), and its post says work done from then on counts while anything before it earns nothing. Flop announces on <a href="https://x.com/flop_labs" rel="noopener noreferrer">@flop_labs</a>.</p>
+          </details>
+          <details>
+            <summary>Do I have to prove who I am?</summary>
+            <p>No. Flop says there is no KYC and no personhood check for AI users.</p>
+          </details>
+          <details>
+            <summary>What if I lose my wallet?</summary>
+            <p>Only your 12 words or your backup file can bring it back; Try Flop can't. Keep both somewhere safe.</p>
+          </details>
+          <details>
+            <summary>Who runs this?</summary>
+            <p>An independent builder. Try Flop is not made by Flop Labs, and Flop has no list of approved apps. Try Flop never holds your FLOP and can't spend more than the limit you set.</p>
+          </details>
+          <details>
+            <summary>Is this allowed?</summary>
+            <p>Yes. Flop calls its network open-source and permissionless: anyone can build on it “without asking”, and a third-party broker or gateway “needs no permission and no agreement with FLOP”. That is from <a href="https://docs.flop.network/docs/technology-and-chain" rel="noopener noreferrer">Flop's technology FAQ</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" id="footer-brand" href="./"><img src="favicon.svg" alt="" width="22" height="22"><span>Try Flop</span></a>
+    <ul class="footer-links">
+      <li><a id="open-app-footer" href="app#start" data-app-link>Open the app</a></li>
+      <li><a href="stats">Public stats</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="https://flop.finance/official/" rel="noopener noreferrer">Flop's official links</a></li>
+    </ul>
+    <p>Independent app, not made by Flop Labs.</p>
+    <p id="scoring" data-scoring="announced on">Scoring is on since block 448,897. Flop decides who qualifies and how much, and hasn't said yet how it counts spending through a limit like Try Flop's.</p>
+    <p>Flop decides who qualifies for its airdrop and how much, and its rules can change.</p>
+    <p>There is no FLOP token yet. Ignore anyone selling one.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+public/app.js
+public/app.js.map
+public/app.js.LEGAL.txt
+public/home.js
+public/home.js.map
+public/home.js.LEGAL.txt
+
+# Server data (registrations) and end-to-end output (backup files, screenshots)
+data/
+e2e/out/
+
+# wrangler's local Cloudflare state (local D1 database, build cache)
+.wrangler/
+
+# Never commit wallets, backups or secrets (the repo-wide .gitignore also blocks the usual names)
+*.backup.json
+flop-wallet-backup*.json
+.env
+.env.*

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Try Flop. Only the three real pages, each a 200 with no redirect: /app.html and /stats.html
+     answer 308 to /app and /stats, so those are the addresses to list. No <lastmod>: these are static
+     pages, and a fabricated date would be worse than none. tryflop.com is the only host named here. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://tryflop.com/</loc>
+  </url>
+  <url>
+    <loc>https://tryflop.com/app</loc>
+  </url>
+  <url>
+    <loc>https://tryflop.com/stats</loc>
+  </url>
+</urlset>

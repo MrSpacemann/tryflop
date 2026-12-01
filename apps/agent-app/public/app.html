@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The analytics entry is Cloudflare's Web Analytics beacon, which Cloudflare injects
+       into this page itself; src/headers.js holds the same list (test/csp.test.js keeps them equal). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com/beacon.min.js; connect-src 'self' wss://rpc.devnet.flop.network https://rpc.devnet.flop.network https://faucet.devnet.flop.network https://api.flop.network https://explorer.devnet.flop.network wss://testnet.flop.network https://testnet.flop.network https://faucet.flop.network https://testnet.flopscan.io https://cloudflareinsights.com; img-src 'self' data:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Try Flop — ask real AI, paid from your own wallet</title>
+  <meta name="description" content="Ask real AI in your browser and pay a GPU miner on Flop's network from your own wallet. Your keys never leave this browser.">
+  <!-- The app's page, served at /app (the site's home page is index.html, at /). tryflop.com is the
+       one public host; index.html lists every string that carries it. -->
+  <link rel="canonical" href="https://tryflop.com/app">
+  <meta property="og:url" content="https://tryflop.com/app">
+  <meta property="og:site_name" content="Try Flop">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Try Flop — ask real AI, paid from your own wallet">
+  <meta property="og:description" content="Ask real AI in your browser and pay a GPU miner on Flop's network from your own wallet. Your keys never leave this browser.">
+  <meta property="og:image" content="https://tryflop.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Three cards, the middle one cyan, beside the words Try Flop on a navy ground.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=a28bb8d86e86">
+  <script type="module" src="app.js?v=5399a57089fa"></script>
+</head>
+<body>
+  <div id="app">
+    <header><span class="brand"><img src="favicon.svg" alt="" width="22" height="22">Try Flop</span></header>
+    <main>
+      <p class="spinner">Loading the app…</p>
+      <noscript><p>This app runs in your browser and needs JavaScript.</p></noscript>
+    </main>
+  </div>
+  <!-- Screen-reader announcements live outside #app, which ui.js rebuilds on every change. -->
+  <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="announce-alert" class="sr-only" role="alert" aria-atomic="true"></div>
+</body>
+</html>

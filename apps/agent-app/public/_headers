@@ -1,0 +1,18 @@
+# Cloudflare Pages: headers for the static files (the functions set their own). Must equal
+# src/headers.js SECURITY_HEADERS (test/csp.test.js checks it); update both when a network opens or
+# when the analytics beacon in src/headers.js changes.
+#
+# Cache-Control is max-age=0 with must-revalidate: an ETag makes it a 304, and a deploy then reaches a
+# returning visitor at once. Cloudflare's 4-hour default for static assets once paired a NEW page with an
+# OLD home.css, which shipped the new FAQ as an unstyled list.
+#
+# No comment lines inside a block: Cloudflare reads a line without a colon as the next path pattern.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com/beacon.min.js; connect-src 'self' wss://rpc.devnet.flop.network https://rpc.devnet.flop.network https://faucet.devnet.flop.network https://api.flop.network https://explorer.devnet.flop.network wss://testnet.flop.network https://testnet.flop.network https://faucet.flop.network https://testnet.flopscan.io https://cloudflareinsights.com; img-src 'self' data:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000
+  Cache-Control: public, max-age=0, must-revalidate

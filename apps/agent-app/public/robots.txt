@@ -1,0 +1,18 @@
+# Try Flop (the Flop agent app).
+#
+# Three addresses are pages: / (the home page), /app and /stats. Everything else a crawler
+# can reach there is a JSON endpoint, so /api/ and /relay/ are disallowed.
+#
+# The AI search crawlers (Googlebot, OAI-SearchBot, Claude-SearchBot, PerplexityBot) are
+# covered by the wildcard below and must NEVER be disallowed: blocking a search crawler
+# removes the site from that engine's answers, while blocking a training crawler does not.
+#
+# tryflop.com is the app's one public host.
+# Sitemap, canonical, og:url and og:image all name it — swap them together.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /relay/
+
+Sitemap: https://tryflop.com/sitemap.xml

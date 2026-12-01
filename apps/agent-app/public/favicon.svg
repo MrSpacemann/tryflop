@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- "The flop": three cards dealt face up, the middle one in Flop's cyan. -->
+  <rect width="32" height="32" rx="5" fill="#0a1128"/>
+  <rect x="3.8" y="11.1" width="7" height="9.8" rx="1.6" fill="#f5f7fa"/>
+  <rect x="12.5" y="11.1" width="7" height="9.8" rx="1.6" fill="#00b4d8"/>
+  <rect x="21.2" y="11.1" width="7" height="9.8" rx="1.6" fill="#f5f7fa"/>
+</svg>
