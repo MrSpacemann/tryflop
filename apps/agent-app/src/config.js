@@ -415,6 +415,9 @@ export const MODELS = Object.freeze({
   // Qwen3-8B (served on testnet): 36 layers, hidden 4096, 32 heads of 128, 8 KV heads, gated MLP 12288 (its
   // config.json); a prompt filling its 40,960-token context meters 1,165,752 G_n by the SDK's own meter.
   'qwen/qwen3-8b': Object.freeze({ chatTemplate: true, worstTurnGn: 1_200_000n }),
+  // Qwen3-4B (served on testnet): 36 layers and 32 query heads of 128 like Qwen3-8B, with fewer parameters (hidden
+  // 2560, MLP 9728), so a prompt filling its 40,960-token context meters less than Qwen3-8B's; its ceiling is reused.
+  'qwen/qwen3-4b': Object.freeze({ chatTemplate: true, worstTurnGn: 1_200_000n }),
 });
 
 /** @param {string} model  a miner's model name @returns {ModelProfile} */
