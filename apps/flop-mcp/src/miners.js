@@ -14,6 +14,7 @@ import { NETWORKS } from './shared/config.js';
 /** @typedef {import('./shared/config.js').Miner} Miner */
 
 const QWEN3_8B = '0x2dc476dabd39fb86d216e04f3c50313a22fa9e5bfa65f8e236557c30ddfaba55';
+const QWEN3_4B = '0xf2a08aee12ffc0695999ece482a09fc85dd3d6abed479ea7445533f42cc4da21';
 
 /** @type {Readonly<Record<'devnet'|'testnet', readonly Miner[]>>} */
 export const PACKAGE_MINERS = Object.freeze({
@@ -45,6 +46,17 @@ export const PACKAGE_MINERS = Object.freeze({
     Object.freeze({
       id: 'ikehakinyemi', address: '5CoqW8nTc8xEWAmYmpUS1xh2qs6UiyYfDbGi4ct971zstS5e', endpoint: 'https://flop-miner.ikehakinyemi.net',
       model: 'qwen/qwen3-8b', modelHash: QWEN3_8B, source: 'https://github.com/flop-labs/network/issues/1665', checked: '2026-11-27',
+    }),
+    // Operator Silk Nodes, flop-labs/network#2919 (both accounts and hosts in one post). 8 Dec 2026 15:30 UTC: ready,
+    // registered, active and calibrated (v2, 1x RTX 4090), signed standing and on-demand offers, min escrow 0.5 FLOP,
+    // maxTurns 1024; cooperative settles with many outside buyers the same day.
+    Object.freeze({
+      id: 'silknodes-m1', address: '5FRcmDSRve8NQgF2hVzyuzEK83XLJpEB5SaJsSY2wyCsiBDp', endpoint: 'https://flop-miner1.silknodes.io',
+      model: 'qwen/qwen3-4b', modelHash: QWEN3_4B, source: 'https://github.com/flop-labs/network/issues/2919#issuecomment-7517411311', checked: '2026-12-08',
+    }),
+    Object.freeze({
+      id: 'silknodes-m2', address: '5EnKaXL9cL7HnYbxYbqohd6C5QEpcJBaVNkejzkHa44BwZ59', endpoint: 'https://flop-miner2.silknodes.io',
+      model: 'qwen/qwen3-4b', modelHash: QWEN3_4B, source: 'https://github.com/flop-labs/network/issues/2919#issuecomment-7517411311', checked: '2026-12-08',
     }),
   ]),
 });
